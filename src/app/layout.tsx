@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Toaster } from "sonner";
+import { FONT_ICON_NAMES } from "@/lib/constants";
 
 const pretendard = localFont({
   src: "./fonts/PretendardVariable.woff2",
@@ -36,7 +37,7 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+          href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=${FONT_ICON_NAMES}&display=swap`}
         />
       </head>
       <body className="min-h-full flex flex-col">

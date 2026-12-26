@@ -46,3 +46,51 @@ export const CATEGORY_ICONS = [
   "card_giftcard",
   "more_horiz",
 ] as const;
+
+/**
+ * 화면에서 직접 쓰는 아이콘. 폰트를 이 목록과 CATEGORY_ICONS만큼만 내려받으므로
+ * 새 아이콘을 쓰려면 여기에 추가해야 한다 (빠지면 아이콘 대신 이름이 글자로 보임).
+ */
+const UI_ICONS = [
+  "add",
+  "all_inclusive",
+  "bolt",
+  "calendar_month",
+  "calendar_today",
+  "category",
+  "chevron_left",
+  "chevron_right",
+  "close",
+  "content_copy",
+  "delete",
+  "donut_small",
+  "download",
+  "edit",
+  "error",
+  "event_repeat",
+  "help",
+  "home",
+  "insights",
+  "lock",
+  "logout",
+  "mail",
+  "mark_email_read",
+  "monitoring",
+  "more_horiz",
+  "person",
+  "receipt_long",
+  "savings",
+  "search",
+  "search_off",
+  "settings",
+  "trending_down",
+  "trending_up",
+  "tune",
+  "visibility",
+  "visibility_off",
+];
+
+/** icon_names에 중복이 있으면 Google Fonts가 400을 반환한다 */
+export const FONT_ICON_NAMES = [...new Set([...UI_ICONS, ...CATEGORY_ICONS])]
+  .sort()
+  .join(",");

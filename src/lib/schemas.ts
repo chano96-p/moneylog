@@ -1,6 +1,7 @@
 import z from "zod";
 import {
   CATEGORY_COLORS,
+  CATEGORY_ICONS,
   MAX_TRANSACTION_AMOUNT,
   TRANSACTION_TYPES,
 } from "./constants";
@@ -40,7 +41,7 @@ export const categoryInputSchema = z.object({
     .trim()
     .min(1, "이름을 입력해 주세요.")
     .max(20, "이름은 20자 이내로 입력해 주세요."),
-  icon: z.string().min(1, "아이콘을 선택해 주세요."),
+  icon: z.enum(CATEGORY_ICONS, { error: "아이콘을 선택해 주세요." }),
   color: z.enum(CATEGORY_COLORS, { error: "색상을 선택해 주세요." }),
   type: z.enum(TRANSACTION_TYPES),
   /** 해당 월 예산 (null이면 미설정) */
