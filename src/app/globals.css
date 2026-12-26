@@ -191,7 +191,7 @@
 
   /* --- 폰트 --- */
   --font-sans:
-    var(--font-pretendard), "Apple SD Gothic Neo", system-ui, sans-serif;
+    "Pretendard Variable", "Apple SD Gothic Neo", system-ui, sans-serif;
 }
 
 @layer base {
