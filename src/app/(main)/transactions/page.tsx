@@ -51,12 +51,14 @@ export default async function TransactionsPage({
     ? params.category
     : undefined;
 
-  // 조회 전에 이번 달 반복 거래를 먼저 생성 (없으면 no-op)
-  const recurringOk = await ensureRecurringGenerated();
-
-  // 카테고리는 먼저 가져와 소유 여부를 확인 — 남의 uuid면 필터 자체를 무시
-  // (칩이 안 보이는데 목록만 비는 혼란 방지)
-  const categories = await getCategories();
+  // 거래 조회 전에 끝나야 하는 두 작업 (서로는 독립이라 병렬)
+  // - 이번 달 반복 거래 생성 (없으면 no-op)
+  // - 카테고리 소유 여부 확인 — 남의 uuid면 필터 자체를 무시
+  //   (칩이 안 보이는데 목록만 비는 혼란 방지)
+  const [recurringOk, categories] = await Promise.all([
+    ensureRecurringGenerated(),
+    getCategories(),
+  ]);
   const filterCategory = rawCategoryId
     ? categories.find((c) => c.id === rawCategoryId)
     : undefined;
