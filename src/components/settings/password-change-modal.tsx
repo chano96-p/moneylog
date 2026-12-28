@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { changePassword } from "@/lib/actions/auth";
 
 const FIELD =
-  "w-full rounded-[12px] bg-background px-3.5 py-3.25 text-[14px] font-semibold text-foreground outline-none placeholder:font-normal placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-ring/50";
+  "w-full rounded-md bg-background px-3.5 py-3 text-[14px] text-foreground outline-none placeholder:font-normal placeholder:text-gray-500 focus-visible:ring-2 focus-visible:ring-ring";
 
 export function PasswordChangeModal({
   open,
@@ -45,17 +45,17 @@ export function PasswordChangeModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="w-100 max-w-[calc(100%-2rem)] gap-5.5 rounded-3xl border-0 p-7 shadow-modal"
+        className="w-100 max-w-[calc(100%-2rem)] gap-5.5 rounded-2xl border-0 p-7 shadow-modal"
       >
         <div className="flex items-center justify-between">
-          <DialogTitle className="text-[19px] font-extrabold text-foreground">
+          <DialogTitle className="text-[18px] font-semibold text-foreground">
             비밀번호 변경
           </DialogTitle>
           <button
             type="button"
             aria-label="닫기"
             onClick={() => onOpenChange(false)}
-            className="flex size-8.5 cursor-pointer items-center justify-center rounded-[10px] bg-secondary"
+            className="flex size-8.5 cursor-pointer items-center justify-center rounded-md bg-secondary"
           >
             <Icon name="close" size={20} color="var(--gray-500)" />
           </button>
@@ -65,7 +65,7 @@ export function PasswordChangeModal({
           <div className="flex flex-col gap-2">
             <label
               htmlFor="current-password"
-              className="text-[13px] font-bold text-gray-700"
+              className="text-[13px] font-medium text-gray-700"
             >
               현재 비밀번호
             </label>
@@ -82,7 +82,7 @@ export function PasswordChangeModal({
           <div className="flex flex-col gap-2">
             <label
               htmlFor="new-password"
-              className="text-[13px] font-bold text-gray-700"
+              className="text-[13px] font-medium text-gray-700"
             >
               새 비밀번호
             </label>
@@ -100,7 +100,7 @@ export function PasswordChangeModal({
           <div className="flex flex-col gap-2">
             <label
               htmlFor="confirm-password"
-              className="text-[13px] font-bold text-gray-700"
+              className="text-[13px] font-medium text-gray-700"
             >
               새 비밀번호 확인
             </label>
@@ -119,7 +119,7 @@ export function PasswordChangeModal({
           type="button"
           onClick={handleSubmit}
           disabled={pending}
-          className="w-full cursor-pointer rounded-lg bg-primary pt-4.25 pb-3.75 text-[15px] font-bold text-primary-foreground disabled:opacity-60"
+          className="w-full cursor-pointer h-11 rounded-md bg-primary text-[15px] font-medium transition hover:bg-brand-hover active:bg-brand-active text-primary-foreground disabled:opacity-60"
         >
           {pending ? "변경 중..." : "변경하기"}
         </button>

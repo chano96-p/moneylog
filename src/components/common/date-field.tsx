@@ -32,9 +32,9 @@ export function DateField({
       <button
         type="button"
         onClick={() => handleOpenChange(true)}
-        className="flex w-full cursor-pointer items-center justify-between rounded-[12px] bg-background px-3.5 py-3.25"
+        className="flex w-full cursor-pointer items-center justify-between rounded-md bg-background px-3.5 py-3"
       >
-        <span className="text-[14px] font-semibold text-foreground">
+        <span className="text-[14px] font-medium text-foreground">
           {formatDate(value)}
         </span>
         <Icon name="calendar_today" size={18} color="var(--gray-500)" />
@@ -43,16 +43,16 @@ export function DateField({
       <Dialog open={open} onOpenChange={handleOpenChange}>
         <DialogContent
           showCloseButton={false}
-          className="w-95 max-w-none gap-5.5 rounded-3xl border-0 p-7 shadow-modal"
+          className="w-95 max-w-none gap-5.5 rounded-2xl border-0 p-7 shadow-modal"
         >
           <div className="flex items-center justify-between">
-            <DialogTitle className="text-[19px] font-extrabold text-foreground">
+            <DialogTitle className="text-[18px] font-semibold text-foreground">
               날짜 선택
             </DialogTitle>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="flex cursor-pointer size-8.5 items-center justify-center rounded-[10px] bg-secondary"
+              className="flex cursor-pointer size-8.5 items-center justify-center rounded-md bg-secondary"
             >
               <Icon name="close" size={20} color="var(--gray-500)" />
             </button>
@@ -74,20 +74,20 @@ export function DateField({
               month: "flex w-full flex-col gap-3",
               nav: "absolute inset-x-0 top-0 flex h-8 items-center justify-between",
               button_previous:
-                "flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary",
+                "flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-secondary",
               button_next:
-                "flex size-8 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary",
+                "flex size-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-secondary",
               month_caption: "flex h-8 w-full items-center justify-center",
               caption_label:
-                "select-none text-[15px] font-bold text-foreground",
+                "select-none text-[15px] font-semibold text-foreground",
               weekdays:
-                "grid grid-cols-7 gap-0.5 [&>*:first-child]:text-expense [&>*:last-child]:text-primary",
-              weekday: "py-1.5 text-[12px] font-bold text-muted-foreground",
+                "grid grid-cols-7 gap-0.5 [&>*:first-child]:text-expense",
+              weekday: "py-1.5 text-[12px] text-muted-foreground",
 
               week: "grid grid-cols-7 gap-0.5",
               day: "aspect-square p-0",
               day_button:
-                "size-full cursor-pointer rounded-full text-[13px] font-semibold text-foreground transition hover:bg-secondary data-[selected-single=true]:bg-primary data-[selected-single=true]:font-extrabold data-[selected-single=true]:text-primary-foreground data-[selected-single=true]:hover:bg-primary",
+                "size-full cursor-pointer rounded-full text-[13px] text-foreground transition hover:bg-secondary data-[selected-single=true]:bg-primary data-[selected-single=true]:font-semibold data-[selected-single=true]:text-primary-foreground data-[selected-single=true]:hover:bg-primary",
 
               today: "",
               disabled: "opacity-40",
@@ -95,13 +95,10 @@ export function DateField({
             }}
             modifiers={{
               sunday: { dayOfWeek: [0] },
-              saturday: { dayOfWeek: [6] },
             }}
             modifiersClassNames={{
               sunday:
                 "[&>button:not([data-selected-single=true])]:!text-expense",
-              saturday:
-                "[&>button:not([data-selected-single=true])]:!text-primary",
             }}
           />
 
@@ -110,14 +107,14 @@ export function DateField({
             <button
               type="button"
               onClick={() => setTemp(new Date())}
-              className="cursor-pointer rounded-[13px] bg-[#f2f4f6] py-3.25 text-[14px] font-bold text-[#4e5968]"
+              className="cursor-pointer rounded-md bg-secondary h-11 text-[14px] font-medium text-gray-700"
             >
               오늘
             </button>
             <button
               type="button"
               onClick={confirm}
-              className="col-span-2 cursor-pointer rounded-[13px] bg-[#3182f6] py-3.25 text-[14px] font-bold text-white"
+              className="col-span-2 cursor-pointer rounded-md bg-primary transition hover:bg-brand-hover active:bg-brand-active h-11 text-[14px] font-medium text-white"
             >
               {formatDate(toDateString(temp))} 선택
             </button>

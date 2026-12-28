@@ -17,19 +17,16 @@ const FEATURES = [
     icon: "bolt",
     title: "빠른 입력",
     desc: "몇 번의 터치로 간편하게 기록",
-    color: "text-warning",
   },
   {
     icon: "category",
     title: "카테고리 관리",
     desc: "나만의 카테고리로 지출 정리",
-    color: "text-primary",
   },
   {
     icon: "insights",
     title: "월간 리포트",
     desc: "소비 습관을 한눈에 분석",
-    color: "text-income",
   },
 ];
 
@@ -37,7 +34,7 @@ const STRENGTH = [
   { label: "너무 짧아요", color: "bg-expense", text: "text-expense" },
   { label: "약함", color: "bg-expense", text: "text-expense" },
   { label: "보통", color: "bg-warning", text: "text-warning" },
-  { label: "양호", color: "bg-primary", text: "text-primary" },
+  { label: "양호", color: "bg-income", text: "text-income" },
   { label: "안전", color: "bg-income", text: "text-income" },
 ];
 
@@ -77,16 +74,16 @@ export default function SignupPage() {
 
   return (
     <div className="flex min-h-screen">
-      {/* 좌측 다크 패널 */}
-      <div className="hidden w-1/2 flex-col justify-between bg-foreground p-16 text-white lg:flex">
+      {/* 좌측 브랜드 패널 */}
+      <div className="hidden w-1/2 flex-col justify-between bg-primary p-16 text-primary-foreground lg:flex">
         <div>
           <div className="flex items-center gap-2">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-white/15">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-white/20">
               <BrandMark size={18} />
             </div>
-            <span className="text-xl font-bold">머니로그</span>
+            <span className="text-xl font-semibold">머니로그</span>
           </div>
-          <h1 className="mt-12 text-4xl font-extrabold leading-snug">
+          <h1 className="mt-12 text-4xl font-semibold leading-snug">
             3분이면 충분해요
             <br />
             지금 시작해 보세요
@@ -102,11 +99,11 @@ export default function SignupPage() {
           {FEATURES.map((f) => (
             <div key={f.title} className="flex items-center gap-3.5">
               <div className="flex size-10 items-center justify-center rounded-xl bg-white/10">
-                <Icon name={f.icon} filled size={20} className={f.color} />
+                <Icon name={f.icon} filled size={20} />
               </div>
               <div>
-                <p className="font-bold">{f.title}</p>
-                <p className="text-sm text-white/60">{f.desc}</p>
+                <p className="font-semibold">{f.title}</p>
+                <p className="text-sm text-white/70">{f.desc}</p>
               </div>
             </div>
           ))}
@@ -116,7 +113,9 @@ export default function SignupPage() {
       {/* 우측 폼 */}
       <div className="flex flex-1 items-center justify-center bg-card px-6">
         <div className="w-full max-w-sm">
-          <h2 className="text-2xl font-bold text-foreground">회원가입</h2>
+          <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
+            회원가입
+          </h2>
           <p className="mt-1 text-muted-foreground">
             무료로 가계부를 시작해 보세요
           </p>
@@ -164,17 +163,14 @@ export default function SignupPage() {
                       <div
                         key={i}
                         className={cn(
-                          "h-1.25 flex-1 rounded-[3px] transition-colors",
+                          "h-1.25 flex-1 rounded-full transition-colors",
                           i < score ? STRENGTH[score].color : "bg-muted",
                         )}
                       />
                     ))}
                   </div>
                   <span
-                    className={cn(
-                      "text-xs font-semibold",
-                      STRENGTH[score].text,
-                    )}
+                    className={cn("text-xs font-medium", STRENGTH[score].text)}
                   >
                     {STRENGTH[score].label}
                   </span>
@@ -187,7 +183,7 @@ export default function SignupPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="mt-2 cursor-pointer h-12 w-full rounded-lg text-[15px] font-bold"
+              className="mt-2 cursor-pointer h-11 w-full rounded-md text-[15px] font-medium"
             >
               {loading ? "가입 중..." : "가입하고 시작하기"}
             </Button>
@@ -195,7 +191,7 @@ export default function SignupPage() {
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
             이미 계정이 있으신가요?{" "}
-            <Link href="/login" className="font-semibold text-primary">
+            <Link href="/login" className="font-medium text-primary">
               로그인
             </Link>
           </p>

@@ -1,5 +1,6 @@
 import { CategoryMenu } from "@/components/categories/category-menu";
 import { Icon } from "@/components/common/icon";
+import { categoryColor } from "@/lib/constants";
 import { formatAmount } from "@/lib/format";
 import type { Category } from "@/lib/types";
 
@@ -23,17 +24,14 @@ export function CategoryCard({
   const over = ratio !== null && ratio > 1;
 
   return (
-    <div className="flex flex-col rounded-xl bg-card p-5 shadow-card">
+    <div className="flex flex-col rounded-xl border bg-card p-5">
       {/* 아이콘 + 메뉴 */}
       <div className="flex items-start justify-between">
-        <div
-          className="flex size-11.5 items-center justify-center rounded-lg"
-          style={{
-            backgroundColor: `color-mix(in srgb, ${category.color} 12%, transparent)`,
-          }}
-        >
-          <Icon name={category.icon} size={24} color={category.color} />
-        </div>
+        <Icon
+          name={category.icon}
+          size={24}
+          color={categoryColor(category.color)}
+        />
 
         <CategoryMenu
           category={category}
@@ -43,17 +41,19 @@ export function CategoryCard({
         />
       </div>
 
-      <p className="pt-3 text-[16px] font-bold text-foreground">
+      <p className="pt-3 text-[15px] font-semibold text-foreground">
         {category.name}
       </p>
 
       {isExpense ? (
         <>
-          <p className="pb-2 text-[13px] font-semibold text-muted-foreground tabular-nums">
+          <p className="pb-2 text-[13px] text-muted-foreground tabular-nums">
             {budget === null ? (
               <>
                 {formatAmount(monthTotal)}원{" "}
-                <span className="font-normal text-gray-400">· 예산 미설정</span>
+                <span className="font-normal text-muted-foreground">
+                  · 예산 미설정
+                </span>
               </>
             ) : (
               <>
@@ -65,24 +65,26 @@ export function CategoryCard({
             )}
           </p>
 
-          <div className="h-1.5 w-full overflow-hidden rounded-[4px] bg-gray-100">
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
             {ratio !== null && (
               <div
-                className="h-full rounded-[4px]"
+                className="h-full rounded-full"
                 style={{
                   width: `${Math.min(ratio, 1) * 100}%`,
-                  backgroundColor: over ? "var(--expense)" : category.color,
+                  backgroundColor: over
+                    ? "var(--expense)"
+                    : categoryColor(category.color),
                 }}
               />
             )}
           </div>
         </>
       ) : category.type === "saving" ? (
-        <p className="pb-2 text-[13px] font-semibold text-saving tabular-nums">
+        <p className="pb-2 text-[13px] font-medium text-muted-foreground tabular-nums">
           이번 달 {formatAmount(monthTotal)}원 저축
         </p>
       ) : (
-        <p className="pb-2 text-[13px] font-semibold text-income tabular-nums">
+        <p className="pb-2 text-[13px] font-medium text-income tabular-nums">
           이번 달 +{formatAmount(monthTotal)}원
         </p>
       )}

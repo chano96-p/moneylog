@@ -12,10 +12,10 @@ export function PillTab({ active, onClick, children }: PillTabProps) {
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`h-8 cursor-pointer rounded-full px-3.5 text-[13px] transition ${
+      className={`h-9 cursor-pointer border-b-2 text-[14px] transition ${
         active
-          ? "bg-gray-900 font-bold text-white"
-          : "bg-white font-semibold text-gray-700 shadow-control"
+          ? "border-primary font-semibold text-foreground"
+          : "border-transparent text-muted-foreground hover:text-foreground"
       }`}
     >
       {children}

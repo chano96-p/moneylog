@@ -46,7 +46,7 @@ export function MonthNav({
   }
 
   const navBtn =
-    "flex size-8.5 cursor-pointer items-center justify-center rounded-[10px] bg-white shadow-control disabled:cursor-not-allowed disabled:opacity-40";
+    "flex size-9 cursor-pointer items-center justify-center rounded-md bg-white border disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
     <div className="flex items-center gap-2">
@@ -63,10 +63,10 @@ export function MonthNav({
         <PopoverTrigger asChild>
           <button
             type="button"
-            className="flex h-8.5 cursor-pointer items-center gap-1.5 rounded-[10px] bg-white px-3.5 shadow-control"
+            className="flex h-9 cursor-pointer items-center gap-1.5 rounded-md bg-white px-3.5 border"
           >
             <Icon name="calendar_month" size={16} color="var(--gray-500)" />
-            <span className="text-[13px] font-bold text-foreground">
+            <span className="text-[13px] font-medium text-foreground">
               {format(current, "yyyy년 M월", { locale: ko })}
             </span>
           </button>
@@ -87,7 +87,7 @@ export function MonthNav({
               <Icon name="chevron_left" size={16} color="var(--gray-500)" />
             </button>
 
-            <span className="text-[14px] font-bold text-foreground tabular-nums">
+            <span className="text-[14px] font-semibold text-foreground tabular-nums">
               {year}년
             </span>
 
@@ -116,12 +116,12 @@ export function MonthNav({
                   onClick={() => selectMonth(m)}
                   disabled={disabled}
                   aria-pressed={selected}
-                  className={`cursor-pointer rounded-[10px] py-2 text-[13px] transition ${
+                  className={`cursor-pointer rounded-md py-2 text-[13px] transition ${
                     selected
-                      ? "bg-primary font-bold text-primary-foreground"
+                      ? "bg-primary font-semibold text-primary-foreground"
                       : disabled
                         ? "cursor-not-allowed text-gray-300"
-                        : "font-semibold text-gray-700 hover:bg-gray-50"
+                        : "font-medium text-gray-700 hover:bg-gray-50"
                   }`}
                 >
                   {m}월

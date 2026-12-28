@@ -1,4 +1,4 @@
-import { addMonths, format, isToday, isYesterday, parse } from "date-fns";
+import { addMonths, format, parse } from "date-fns";
 import { ko } from "date-fns/locale";
 import { TRANSACTION_TYPES } from "./constants";
 import type { TransactionType } from "./types";
@@ -31,12 +31,9 @@ export function formatDate(date: string) {
   return format(parseDate(date), "M월 d일", { locale: ko });
 }
 
-/** '오늘' | '어제' | '수요일' */
-export function formatDayLabel(date: string) {
-  const d = parseDate(date);
-  if (isToday(d)) return "오늘";
-  if (isYesterday(d)) return "어제";
-  return format(d, "EEEE", { locale: ko });
+/** 'YYYY-MM-DD' → '8.25 화' */
+export function formatDateShort(date: string) {
+  return format(parseDate(date), "M.d EEE", { locale: ko });
 }
 
 /** Date → 'YYYY-MM-DD' */
@@ -63,13 +60,10 @@ export function parseTypeParam(raw?: string): TransactionType | null {
     : null;
 }
 
-/** 1,472,000 → '147만원' (도넛 중앙 축약 표기) */
-export function formatAmountShort(amount: number) {
-  if (amount >= 100_000_000)
-    return `${formatAmount(Math.floor(amount / 100_000_000))}억원`;
-  if (amount >= 100_000)
-    return `${formatAmount(Math.floor(amount / 10_000))}만원`;
-  return `${formatAmount(amount)}원`;
+/** 1,472,000 → '147만' (차트 축약 표기). 1만 미만은 전체 금액 */
+export function formatTenThousand(amount: number) {
+  if (amount < 10_000) return formatAmount(amount);
+  return `${formatAmount(Math.floor(amount / 10_000))}만`;
 }
 
 /** 예산 선설정 상한: 이번 달 + N개월 */

@@ -35,19 +35,19 @@ export function YearlyTable({ income, expense, saving }: YearlyTableProps) {
   const cell = "px-3 py-2.5 text-right text-[13px] tabular-nums";
 
   return (
-    <section className="rounded-2xl bg-card p-6 shadow-card">
-      <h2 className="text-[16px] font-bold text-foreground">월별 내역</h2>
+    <section className="rounded-xl border bg-card p-6">
+      <h2 className="text-[15px] font-semibold text-foreground">월별 내역</h2>
 
       <table className="mt-3 w-full border-collapse">
         <thead>
-          <tr className="border-b border-gray-100 text-muted-foreground">
-            <th className="px-3 py-2.5 text-left text-[13px] font-semibold">
+          <tr className="border-b border-line-soft text-muted-foreground">
+            <th className="px-3 py-2.5 text-left text-[13px] font-medium">
               월
             </th>
-            <th className={`${cell} font-semibold`}>수입</th>
-            <th className={`${cell} font-semibold`}>지출</th>
-            <th className={`${cell} font-semibold`}>저축</th>
-            <th className={`${cell} font-semibold`}>잔액</th>
+            <th className={`${cell} font-medium`}>수입</th>
+            <th className={`${cell} font-medium`}>지출</th>
+            <th className={`${cell} font-medium`}>저축</th>
+            <th className={`${cell} font-medium`}>잔액</th>
           </tr>
         </thead>
         <tbody>
@@ -56,21 +56,19 @@ export function YearlyTable({ income, expense, saving }: YearlyTableProps) {
             return (
               <tr
                 key={r.month}
-                className={`border-b border-gray-100 last:border-b-0 ${
+                className={`border-b border-line-soft last:border-b-0 ${
                   empty ? "text-gray-300" : "text-foreground"
                 }`}
               >
-                <td className="px-3 py-2.5 text-left text-[13px] font-semibold">
+                <td className="px-3 py-2.5 text-left text-[13px] font-medium">
                   {Number(r.month.slice(5))}월
                 </td>
                 <td className={`${cell} ${empty ? "" : "text-income"}`}>
                   {formatAmount(r.income)}
                 </td>
                 <td className={cell}>{formatAmount(r.expense)}</td>
-                <td className={`${cell} ${empty ? "" : "text-saving"}`}>
-                  {formatAmount(r.saving)}
-                </td>
-                <td className={`${cell} font-semibold`}>
+                <td className={cell}>{formatAmount(r.saving)}</td>
+                <td className={`${cell} font-medium`}>
                   {r.balance < 0 && "-"}
                   {formatAmount(Math.abs(r.balance))}
                 </td>
@@ -79,15 +77,13 @@ export function YearlyTable({ income, expense, saving }: YearlyTableProps) {
           })}
         </tbody>
         <tfoot>
-          <tr className="border-t-2 border-gray-200 font-bold text-foreground">
+          <tr className="border-t-2 border-gray-200 font-semibold text-foreground">
             <td className="px-3 py-3 text-left text-[13px]">합계</td>
             <td className={`${cell} text-income`}>
               {formatAmount(sum.income)}
             </td>
             <td className={cell}>{formatAmount(sum.expense)}</td>
-            <td className={`${cell} text-saving`}>
-              {formatAmount(sum.saving)}
-            </td>
+            <td className={cell}>{formatAmount(sum.saving)}</td>
             <td className={cell}>
               {sum.balance < 0 && "-"}
               {formatAmount(Math.abs(sum.balance))}

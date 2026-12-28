@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { EmptyState } from "@/components/common/empty-state";
+import { StatCard } from "@/components/common/stat-card";
 import { AddRecurringButton } from "@/components/recurring/add-recurring-button";
 import { RecurringRuleList } from "@/components/recurring/recurring-rule-list";
 import { formatAmount } from "@/lib/format";
@@ -29,7 +30,7 @@ export default async function RecurringPage() {
     <div className="space-y-5">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-[22px] font-extrabold text-foreground">
+          <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
             반복 거래
           </h1>
           <p className="mt-1 text-[14px] text-muted-foreground">
@@ -40,20 +41,26 @@ export default async function RecurringPage() {
       </div>
 
       {rules.length > 0 && (
-        <div className="flex gap-3.5">
-          <SummaryCard label="매월 고정 지출" className="text-foreground">
-            -{formatAmount(monthlyExpense)}원
-          </SummaryCard>
-          <SummaryCard label="매월 고정 수입" className="text-income">
-            +{formatAmount(monthlyIncome)}원
-          </SummaryCard>
-          <SummaryCard label="매월 고정 저축" className="text-saving">
-            -{formatAmount(monthlySaving)}원
-          </SummaryCard>
-        </div>
+        <StatCard
+          items={[
+            {
+              label: "매월 고정 지출",
+              value: `${formatAmount(monthlyExpense)}원`,
+            },
+            {
+              label: "매월 고정 수입",
+              value: `${formatAmount(monthlyIncome)}원`,
+              className: "text-income",
+            },
+            {
+              label: "매월 고정 저축",
+              value: `${formatAmount(monthlySaving)}원`,
+            },
+          ]}
+        />
       )}
 
-      <div className="rounded-2xl bg-card px-6 pt-2 pb-2 shadow-card">
+      <div className="rounded-xl border bg-card px-6 pt-2 pb-2">
         {rules.length === 0 ? (
           <EmptyState
             icon="event_repeat"
@@ -64,25 +71,6 @@ export default async function RecurringPage() {
           <RecurringRuleList rules={rules} categories={categories} />
         )}
       </div>
-    </div>
-  );
-}
-
-function SummaryCard({
-  label,
-  className,
-  children,
-}: {
-  label: string;
-  className: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-1 flex-col gap-1.75 rounded-2xl bg-card px-5 py-4.5 shadow-card">
-      <p className="text-[13px] font-semibold text-muted-foreground">{label}</p>
-      <p className={`text-[22px] font-extrabold tabular-nums ${className}`}>
-        {children}
-      </p>
     </div>
   );
 }

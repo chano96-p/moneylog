@@ -63,7 +63,7 @@ export default async function CategoriesPage({
     <div className="space-y-5">
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-[22px] font-extrabold text-foreground">
+          <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
             카테고리
           </h1>
           <p className="mt-1 text-[14px] text-muted-foreground">
@@ -80,7 +80,7 @@ export default async function CategoriesPage({
       <CategoryTypeTabs current={type} counts={counts} />
 
       {visible.length === 0 ? (
-        <div className="rounded-2xl bg-card shadow-card">
+        <div className="rounded-xl border bg-card">
           <EmptyState
             icon="category"
             title="카테고리가 없어요"

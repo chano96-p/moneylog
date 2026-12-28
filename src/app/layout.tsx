@@ -1,8 +1,25 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { FONT_ICON_NAMES } from "@/lib/constants";
+
+// richColors 기본색은 sonner 자체 팔레트라 토큰을 따르지 않는다 → 변수를 덮어씀
+const TOAST_COLORS = {
+  "--success-bg": "var(--income-bg)",
+  "--success-border": "var(--border)",
+  "--success-text": "var(--income)",
+  "--error-bg": "var(--expense-bg)",
+  "--error-border": "var(--border)",
+  "--error-text": "var(--expense)",
+  "--warning-bg": "var(--warning-bg)",
+  "--warning-border": "var(--border)",
+  "--warning-text": "var(--warning)",
+  "--info-bg": "var(--card)",
+  "--info-border": "var(--border)",
+  "--info-text": "var(--foreground)",
+} as CSSProperties;
 
 export const metadata: Metadata = {
   title: {
@@ -35,7 +52,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         {children}
-        <Toaster position="top-center" richColors />
+        <Toaster position="top-center" richColors style={TOAST_COLORS} />
       </body>
     </html>
   );

@@ -64,7 +64,9 @@ export default async function BudgetsPage({
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-[22px] font-extrabold text-foreground">예산</h1>
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
+          예산
+        </h1>
         <div className="flex items-center gap-2.5">
           <CopyBudgetsButton month={month} />
           <TotalBudgetButton
@@ -77,7 +79,7 @@ export default async function BudgetsPage({
       </div>
 
       {!hasAnyBudget ? (
-        <div className="rounded-2xl bg-card shadow-card">
+        <div className="rounded-xl border bg-card">
           <EmptyState
             icon="savings"
             title="설정한 예산이 없어요"
@@ -94,8 +96,8 @@ export default async function BudgetsPage({
           />
 
           {rows.length > 0 && (
-            <section className="rounded-2xl bg-card p-6 shadow-card">
-              <h2 className="text-[16px] font-bold text-foreground">
+            <section className="rounded-xl border bg-card p-6">
+              <h2 className="text-[15px] font-semibold text-foreground">
                 카테고리별 예산
               </h2>
               <ul className="mt-1">

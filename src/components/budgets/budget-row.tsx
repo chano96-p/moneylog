@@ -1,4 +1,5 @@
 import { Icon } from "@/components/common/icon";
+import { categoryColor } from "@/lib/constants";
 import { formatAmount } from "@/lib/format";
 import type { Category } from "@/lib/types";
 
@@ -16,22 +17,19 @@ export function BudgetRow({
   const over = remaining < 0;
 
   return (
-    <li className="flex items-center gap-3.5 border-b border-gray-100 py-4 last:border-b-0">
-      <span
-        className="flex size-9.5 shrink-0 items-center justify-center rounded-[12px]"
-        style={{
-          backgroundColor: `color-mix(in srgb, ${category.color} 12%, transparent)`,
-        }}
-      >
-        <Icon name={category.icon} size={20} color={category.color} />
-      </span>
+    <li className="flex items-center gap-3.5 border-b border-line-soft py-4 last:border-b-0">
+      <Icon
+        name={category.icon}
+        size={20}
+        color={categoryColor(category.color)}
+      />
 
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="truncate text-[14px] font-bold text-foreground">
+          <span className="truncate text-[14px] text-foreground">
             {category.name}
           </span>
-          <span className="shrink-0 text-[13px] font-semibold text-muted-foreground tabular-nums">
+          <span className="shrink-0 text-[13px] text-muted-foreground tabular-nums">
             {formatAmount(spent)} / {formatAmount(budget)}원
           </span>
         </div>
@@ -41,14 +39,16 @@ export function BudgetRow({
             className="h-full rounded-full"
             style={{
               width: `${Math.min(ratio, 1) * 100}%`,
-              backgroundColor: over ? "var(--expense)" : category.color,
+              backgroundColor: over
+                ? "var(--expense)"
+                : categoryColor(category.color),
             }}
           />
         </div>
       </div>
 
       <span
-        className={`w-16 shrink-0 text-right text-[13px] font-bold tabular-nums ${
+        className={`w-24 shrink-0 text-right text-[13px] font-medium tabular-nums ${
           over ? "text-expense" : "text-muted-foreground"
         }`}
       >

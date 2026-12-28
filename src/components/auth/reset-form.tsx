@@ -38,7 +38,9 @@ export default function ResetForm() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-card px-6">
       <div className="w-full max-w-sm">
-        <h2 className="text-2xl font-bold text-foreground">새 비밀번호 설정</h2>
+        <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
+          새 비밀번호 설정
+        </h2>
         <p className="mt-1 text-muted-foreground">
           새로 사용할 비밀번호를 입력해 주세요
         </p>
@@ -69,7 +71,7 @@ export default function ResetForm() {
           <Button
             type="submit"
             disabled={pending}
-            className="mt-2 h-12 w-full cursor-pointer rounded-lg text-[15px] font-bold"
+            className="mt-2 h-11 w-full cursor-pointer rounded-md text-[15px] font-medium"
           >
             {pending ? "변경 중..." : "변경하기"}
           </Button>

@@ -1,35 +1,21 @@
 import type { Metadata } from "next";
 import z from "zod";
 import { EmptyState } from "@/components/common/empty-state";
+import { MonthNav } from "@/components/common/month-nav";
 import { RecurringFailedBanner } from "@/components/recurring/recurring-failed-banner";
 import { AddTransactionButton } from "@/components/transactions/add-transaction-button";
 import { CategoryFilterChip } from "@/components/transactions/category-filter-chip";
 import { ExportMenu } from "@/components/transactions/export-menu";
-import { MonthSelect } from "@/components/transactions/month-select";
-import { SummaryCards } from "@/components/transactions/summary-cards";
 import { TransactionList } from "@/components/transactions/transaction-list";
 import { TransactionSearch } from "@/components/transactions/transaction-search";
+import { TransactionSummary } from "@/components/transactions/transaction-summary";
 import { TypeTabs } from "@/components/transactions/type-tabs";
 import { parseMonthParam, parseTypeParam } from "@/lib/format";
 import { getCategories } from "@/lib/queries/categories";
 import { ensureRecurringGenerated } from "@/lib/queries/recurring";
 import { getTransactionsByMonth } from "@/lib/queries/transactions";
-import type { TransactionWithCategory } from "@/lib/types";
 
 export const metadata: Metadata = { title: "거래 내역" };
-
-/**
- * 거래 내역을 날짜별로 그룹화
- */
-function groupByDate(transactions: TransactionWithCategory[]) {
-  const map = new Map<string, TransactionWithCategory[]>();
-  for (const tx of transactions) {
-    const list = map.get(tx.date) ?? [];
-    list.push(tx);
-    map.set(tx.date, list);
-  }
-  return [...map]; // 이미 date DESC 정렬돼서 옴 → Map이 삽입 순서 유지
-}
 
 export default async function TransactionsPage({
   searchParams,
@@ -73,15 +59,15 @@ export default async function TransactionsPage({
   const shown = truncated ? monthTransactions.slice(0, 100) : monthTransactions;
 
   const filtered = type ? shown.filter((tx) => tx.type === type) : shown;
-  const groups = groupByDate(filtered);
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-[22px] font-extrabold text-foreground">
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
           거래 내역
         </h1>
         <div className="flex items-center gap-2.5">
+          {!search && <MonthNav month={month} />}
           <TransactionSearch initial={search ?? ""} />
           <ExportMenu month={month} />
           <AddTransactionButton categories={categories} />
@@ -90,25 +76,30 @@ export default async function TransactionsPage({
 
       {!recurringOk && <RecurringFailedBanner />}
 
-      {!search && <SummaryCards transactions={filtered} />}
-
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="flex items-center gap-5">
           <TypeTabs />
           {filterCategory && <CategoryFilterChip category={filterCategory} />}
         </div>
-        {!search && <MonthSelect month={month} />}
+        {!search && (
+          <div className="ml-auto">
+            <TransactionSummary
+              transactions={filtered}
+              showBalance={!type && !filterCategory}
+            />
+          </div>
+        )}
       </div>
 
       {truncated && (
-        <p className="rounded-lg bg-warning-bg px-3.5 py-2.5 text-[13px] font-semibold text-warning">
+        <p className="rounded-lg bg-warning-bg px-3.5 py-2.5 text-[13px] font-medium text-warning">
           검색 결과가 많아 최근 100건까지만 찾았어요. 검색어를 더 구체적으로
           입력해 보세요.
         </p>
       )}
 
-      <div className="rounded-2xl bg-card px-6 pb-2 shadow-card">
-        {groups.length === 0 ? (
+      <div className="rounded-xl border bg-card px-6 py-2">
+        {filtered.length === 0 ? (
           <EmptyState
             icon={search ? "search_off" : "receipt_long"}
             title={search ? "검색 결과가 없어요" : "거래 내역이 없어요"}
@@ -119,7 +110,7 @@ export default async function TransactionsPage({
             }
           />
         ) : (
-          <TransactionList groups={groups} categories={categories} />
+          <TransactionList transactions={filtered} categories={categories} />
         )}
       </div>
     </div>

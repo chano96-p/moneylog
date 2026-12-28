@@ -41,13 +41,13 @@ function NavLinks({ month }: { month: string | null }) {
                 ? `${item.href}?month=${encodeURIComponent(month)}`
                 : item.href
             }
-            className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold transition-colors ${
+            className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[14px] font-medium transition-colors ${
               active
                 ? "bg-sidebar-accent text-sidebar-accent-foreground"
                 : "text-muted-foreground hover:bg-secondary hover:text-sidebar-foreground"
             }`}
           >
-            <Icon name={item.icon} filled={active} size={22} />
+            <Icon name={item.icon} size={20} />
             {item.label}
           </Link>
         );
@@ -58,19 +58,19 @@ function NavLinks({ month }: { month: string | null }) {
 
 export function Sidebar() {
   return (
-    <aside className="sticky top-0 flex h-screen w-60 flex-col border-r border-sidebar-border bg-sidebar">
+    <aside className="sticky top-0 flex h-screen w-53 flex-col border-r border-sidebar-border bg-sidebar">
       {/* 로고 — 쿼리 없는 홈으로: 보던 월이 초기화되는 리셋 동선 */}
       <Link href="/" className="flex items-center gap-2 px-5 py-6">
-        <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+        <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
           <BrandMark size={16} />
         </div>
-        <span className="text-lg font-bold text-sidebar-foreground">
+        <span className="text-[16px] font-semibold text-sidebar-foreground">
           머니로그
         </span>
       </Link>
 
       {/* 네비게이션 — 프리렌더 fallback은 쿼리 없는 동일 링크 */}
-      <nav className="flex flex-col gap-1 px-3">
+      <nav className="flex flex-col gap-0.5 px-3">
         <Suspense fallback={<NavLinks month={null} />}>
           <MonthAwareNavLinks />
         </Suspense>
@@ -79,9 +79,9 @@ export function Sidebar() {
       <form action={signOut} className="mt-auto p-3">
         <button
           type="submit"
-          className="flex cursor-pointer w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-sidebar-foreground"
+          className="flex cursor-pointer w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-[14px] font-medium text-muted-foreground transition-colors hover:bg-secondary hover:text-sidebar-foreground"
         >
-          <Icon name="logout" size={22} />
+          <Icon name="logout" size={20} />
           로그아웃
         </button>
       </form>

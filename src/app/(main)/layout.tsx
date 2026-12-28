@@ -7,7 +7,9 @@ export default function MainLayout({
   return (
     <div className="flex min-h-screen">
       <Sidebar />
-      <main className="flex-1 px-8 pt-7 pb-8 overflow-y-auto">{children}</main>
+      <main className="min-w-0 flex-1 px-8 pt-8 pb-10">
+        <div className="mx-auto max-w-270">{children}</div>
+      </main>
     </div>
   );
 }

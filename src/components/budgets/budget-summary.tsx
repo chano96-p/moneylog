@@ -1,4 +1,5 @@
 import { format, parse } from "date-fns";
+import { StatStrip } from "@/components/common/stat-strip";
 import { formatAmount } from "@/lib/format";
 
 export function BudgetSummary({
@@ -19,85 +20,42 @@ export function BudgetSummary({
   const monthLabel = format(parse(month, "yyyy-MM", new Date()), "M월");
 
   return (
-    <section className="rounded-2xl bg-card p-7 shadow-card">
-      <div className="flex items-center gap-8">
-        {/* 원형 게이지 */}
-        <div className="relative size-33 shrink-0">
-          <svg
-            viewBox="0 0 132 132"
-            className="size-full -rotate-90"
-            role="presentation"
-            aria-hidden="true"
-          >
-            <circle
-              cx="66"
-              cy="66"
-              r="58"
-              fill="none"
-              stroke="var(--gray-100)"
-              strokeWidth="14"
-            />
-            <circle
-              cx="66"
-              cy="66"
-              r="58"
-              fill="none"
-              stroke={over ? "var(--expense)" : "var(--brand)"}
-              strokeWidth="14"
-              strokeLinecap="round"
-              strokeDasharray={2 * Math.PI * 58}
-              strokeDashoffset={2 * Math.PI * 58 * (1 - Math.min(ratio, 1))}
-            />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span
-              className={`text-[24px] font-extrabold tabular-nums ${
-                over ? "text-expense" : "text-foreground"
-              }`}
-            >
-              {percent}%
-            </span>
-            <span className="text-[12px] font-semibold text-muted-foreground">
-              사용
-            </span>
-          </div>
+    <section className="rounded-xl border bg-card p-6">
+      <div className="flex items-end justify-between gap-6">
+        <div>
+          <p className="text-[13px] text-muted-foreground">사용한 금액</p>
+          <p className="text-[30px] leading-tight font-semibold tracking-[-0.03em] text-foreground tabular-nums">
+            {formatAmount(spent)}원
+          </p>
         </div>
+        <StatStrip
+          items={[
+            {
+              label: `${monthLabel} ${budgetLabel}`,
+              value: `${formatAmount(budget)}원`,
+            },
+            {
+              label: over ? "초과한 금액" : "남은 예산",
+              value: `${formatAmount(Math.abs(remaining))}원`,
+              className: over ? "text-expense" : undefined,
+            },
+          ]}
+        />
+      </div>
 
-        {/* 수치 3줄 */}
-        <dl className="flex flex-1 flex-col gap-3.5">
-          <Row
-            label={`${monthLabel} ${budgetLabel}`}
-            value={`${formatAmount(budget)}원`}
+      <div className="mt-5 flex items-center gap-3">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gray-100">
+          <div
+            className={`h-full rounded-full ${over ? "bg-expense" : "bg-primary"}`}
+            style={{ width: `${Math.min(ratio, 1) * 100}%` }}
           />
-          <Row label="사용한 금액" value={`${formatAmount(spent)}원`} />
-          <Row
-            label={over ? "초과한 금액" : "남은 예산"}
-            value={`${formatAmount(Math.abs(remaining))}원`}
-            className={over ? "text-expense" : "text-primary"}
-          />
-        </dl>
+        </div>
+        <span
+          className={`text-[13px] font-medium tabular-nums ${over ? "text-expense" : "text-foreground"}`}
+        >
+          {percent}% 사용
+        </span>
       </div>
     </section>
-  );
-}
-
-function Row({
-  label,
-  value,
-  className,
-}: {
-  label: string;
-  value: string;
-  className?: string;
-}) {
-  return (
-    <div className="flex items-center justify-between">
-      <dt className="text-[14px] text-muted-foreground">{label}</dt>
-      <dd
-        className={`text-[16px] font-bold tabular-nums ${className ?? "text-foreground"}`}
-      >
-        {value}
-      </dd>
-    </div>
   );
 }

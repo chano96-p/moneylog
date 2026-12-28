@@ -16,8 +16,8 @@ import type { MonthlyTotal } from "@/lib/queries/transactions";
 
 const SERIES = [
   { key: "income", color: "var(--income)" },
-  { key: "expense", color: "var(--brand)" },
-  { key: "saving", color: "var(--saving)" },
+  { key: "expense", color: "var(--series-expense)" },
+  { key: "saving", color: "var(--series-saving)" },
 ] as const;
 
 type TypeTrendChartProps = {
@@ -44,7 +44,7 @@ export function TypeTrendChart({
     <div className="h-55 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
-          <CartesianGrid vertical={false} stroke="var(--gray-100)" />
+          <CartesianGrid vertical={false} stroke="var(--line-soft)" />
           <XAxis
             dataKey="label"
             axisLine={false}
@@ -59,20 +59,24 @@ export function TypeTrendChart({
                 name as keyof typeof TRANSACTION_TYPE_LABEL
               ],
             ]}
-            labelStyle={{ fontWeight: 700, fontSize: 13 }}
+            labelStyle={{ fontWeight: 600, fontSize: 13 }}
             contentStyle={{
-              borderRadius: 12,
-              border: "none",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.08)",
+              borderRadius: 8,
+              border: "1px solid var(--border)",
+              boxShadow: "var(--shadow-popover)",
               fontSize: 13,
             }}
           />
           <Legend
-            formatter={(name) =>
-              TRANSACTION_TYPE_LABEL[
-                name as keyof typeof TRANSACTION_TYPE_LABEL
-              ]
-            }
+            formatter={(name) => (
+              <span className="text-muted-foreground">
+                {
+                  TRANSACTION_TYPE_LABEL[
+                    name as keyof typeof TRANSACTION_TYPE_LABEL
+                  ]
+                }
+              </span>
+            )}
             iconType="circle"
             iconSize={8}
             wrapperStyle={{ fontSize: 12 }}

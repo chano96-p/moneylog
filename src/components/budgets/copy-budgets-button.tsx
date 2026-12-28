@@ -31,7 +31,7 @@ export function CopyBudgetsButton({ month }: { month: string }) {
       type="button"
       onClick={handleClick}
       disabled={pending}
-      className="flex h-8.5 cursor-pointer items-center gap-1.5 rounded-[10px] bg-white px-3.5 text-[13px] font-semibold text-gray-700 shadow-control disabled:opacity-60"
+      className="flex h-9 cursor-pointer items-center gap-1.5 rounded-md bg-white px-3.5 text-[13px] font-medium text-gray-700 border disabled:opacity-60"
     >
       <Icon name="content_copy" size={16} />
       {pending ? "불러오는 중..." : "지난달 예산 불러오기"}

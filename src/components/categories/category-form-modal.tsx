@@ -8,6 +8,7 @@ import { createCategory, updateCategory } from "@/lib/actions/categories";
 import {
   CATEGORY_COLORS,
   CATEGORY_ICONS,
+  categoryColor,
   MAX_TRANSACTION_AMOUNT,
 } from "@/lib/constants";
 import { formatAmount } from "@/lib/format";
@@ -15,7 +16,7 @@ import { categoryInputSchema, categoryUpdateSchema } from "@/lib/schemas";
 import type { Category, TransactionType } from "@/lib/types";
 
 const FIELD =
-  "w-full rounded-[12px] bg-background px-3.5 py-3.25 text-[14px] font-semibold text-foreground outline-none placeholder:font-normal placeholder:text-gray-400 focus-visible:ring-2 focus-visible:ring-ring/50";
+  "w-full rounded-md bg-background px-3.5 py-3 text-[14px] text-foreground outline-none placeholder:font-normal placeholder:text-gray-500 focus-visible:ring-2 focus-visible:ring-ring";
 
 type Props = {
   open: boolean;
@@ -93,17 +94,17 @@ export function CategoryFormModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="w-120 max-w-[calc(100%-2rem)] gap-5.5 rounded-3xl border-0 p-7 shadow-modal"
+        className="w-120 max-w-[calc(100%-2rem)] gap-5.5 rounded-2xl border-0 p-7 shadow-modal"
       >
         <div className="flex items-center justify-between">
-          <DialogTitle className="text-[19px] font-extrabold text-foreground">
+          <DialogTitle className="text-[18px] font-semibold text-foreground">
             {isEdit ? "카테고리 수정" : "카테고리 추가"}
           </DialogTitle>
           <button
             type="button"
             aria-label="닫기"
             onClick={() => onOpenChange(false)}
-            className="flex size-8.5 cursor-pointer items-center justify-center rounded-[10px] bg-secondary"
+            className="flex size-8.5 cursor-pointer items-center justify-center rounded-md bg-secondary"
           >
             <Icon name="close" size={20} color="var(--gray-500)" />
           </button>
@@ -111,17 +112,8 @@ export function CategoryFormModal({
 
         {/* 미리보기 */}
         <div className="flex flex-col items-center gap-2">
-          <div
-            className="flex size-14.5 items-center justify-center rounded-xl"
-            style={{
-              backgroundColor: `color-mix(in srgb, ${color} 12%, transparent)`,
-            }}
-          >
-            <Icon name={icon} size={30} color={color} />
-          </div>
-          <p className="text-[12px] font-semibold text-muted-foreground">
-            미리보기
-          </p>
+          <Icon name={icon} size={36} color={categoryColor(color)} />
+          <p className="text-[12px] text-muted-foreground">미리보기</p>
         </div>
 
         <div className="flex flex-col gap-3">
@@ -129,7 +121,7 @@ export function CategoryFormModal({
           <div className="flex flex-col gap-2">
             <label
               htmlFor="cat-name"
-              className="text-[13px] font-bold text-gray-700"
+              className="text-[13px] font-medium text-gray-700"
             >
               이름
             </label>
@@ -145,7 +137,7 @@ export function CategoryFormModal({
 
           {/* 아이콘 */}
           <div className="flex flex-col gap-2">
-            <p className="text-[13px] font-bold text-gray-700">아이콘</p>
+            <p className="text-[13px] font-medium text-gray-700">아이콘</p>
             <div className="grid grid-cols-8 gap-2">
               {CATEGORY_ICONS.map((name) => (
                 <button
@@ -156,14 +148,16 @@ export function CategoryFormModal({
                   onClick={() => setIcon(name)}
                   className={`flex aspect-square cursor-pointer items-center justify-center rounded-md transition ${
                     icon === name
-                      ? "bg-brand-light"
+                      ? "border border-primary bg-secondary"
                       : "bg-background hover:bg-secondary"
                   }`}
                 >
                   <Icon
                     name={name}
                     size={20}
-                    color={icon === name ? color : "var(--gray-500)"}
+                    color={
+                      icon === name ? categoryColor(color) : "var(--gray-500)"
+                    }
                   />
                 </button>
               ))}
@@ -172,7 +166,7 @@ export function CategoryFormModal({
 
           {/* 색상 */}
           <div className="flex flex-col gap-2">
-            <p className="text-[13px] font-bold text-gray-700">색상</p>
+            <p className="text-[13px] font-medium text-gray-700">색상</p>
             <div className="flex gap-3">
               {CATEGORY_COLORS.map((c) => (
                 <button
@@ -183,10 +177,10 @@ export function CategoryFormModal({
                   onClick={() => setColor(c)}
                   className="size-7.5 cursor-pointer rounded-full transition"
                   style={{
-                    backgroundColor: c,
+                    backgroundColor: categoryColor(c),
                     boxShadow:
                       color === c
-                        ? `0 0 0 2px white, 0 0 0 4px ${c}`
+                        ? `0 0 0 2px white, 0 0 0 4px ${categoryColor(c)}`
                         : undefined,
                   }}
                 />
@@ -199,7 +193,7 @@ export function CategoryFormModal({
             <div className="flex flex-col gap-2">
               <label
                 htmlFor="cat-budget"
-                className="text-[13px] font-bold text-gray-700"
+                className="text-[13px] font-medium text-gray-700"
               >
                 월 예산 (선택)
               </label>
@@ -225,7 +219,7 @@ export function CategoryFormModal({
           type="button"
           onClick={handleSubmit}
           disabled={pending}
-          className="w-full cursor-pointer rounded-lg bg-primary pt-4.25 pb-3.75 text-[15px] font-bold text-primary-foreground disabled:opacity-60"
+          className="w-full cursor-pointer h-11 rounded-md bg-primary text-[15px] font-medium transition hover:bg-brand-hover active:bg-brand-active text-primary-foreground disabled:opacity-60"
         >
           {pending ? "저장 중..." : isEdit ? "저장하기" : "추가하기"}
         </button>

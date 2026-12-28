@@ -16,7 +16,6 @@ import {
   getMonthlyTotals,
   getTransactionsByMonth,
 } from "@/lib/queries/transactions";
-import { createClient } from "@/lib/supabase/server";
 
 export default async function DashboardPage({
   searchParams,
@@ -29,26 +28,15 @@ export default async function DashboardPage({
   // 조회 전에 이번 달 반복 거래를 먼저 생성 (없으면 no-op)
   const recurringOk = await ensureRecurringGenerated();
 
-  const supabase = await createClient();
-  const [
-    {
-      data: { user },
-    },
-    monthTransactions,
-    monthlyTotals,
-    categories,
-    budgets,
-    monthlyBudget,
-  ] = await Promise.all([
-    supabase.auth.getUser(),
-    getTransactionsByMonth(month),
-    getMonthlyTotals({ count: 12, baseMonth: month }),
-    getCategories(),
-    getBudgetsByMonth(month),
-    getMonthlyBudget(month),
-  ]);
+  const [monthTransactions, monthlyTotals, categories, budgets, monthlyBudget] =
+    await Promise.all([
+      getTransactionsByMonth(month),
+      getMonthlyTotals({ count: 12, baseMonth: month }),
+      getCategories(),
+      getBudgetsByMonth(month),
+      getMonthlyBudget(month),
+    ]);
 
-  const name = (user?.user_metadata.name as string | undefined) ?? "회원";
   const monthLabel = format(parse(month, "yyyy-MM", new Date()), "M월", {
     locale: ko,
   });
@@ -58,15 +46,10 @@ export default async function DashboardPage({
   return (
     <div className="space-y-5">
       {/* 헤더 */}
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-[22px] font-extrabold text-foreground">
-            안녕하세요, {name}님 👋
-          </h1>
-          <p className="mt-1 text-[14px] text-muted-foreground">
-            {monthLabel} 가계부를 한눈에 확인해 보세요
-          </p>
-        </div>
+      <div className="flex items-center justify-between">
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
+          {monthLabel}
+        </h1>
         <div className="flex items-center gap-2.5">
           <MonthNav month={month} />
           <AddTransactionButton categories={categories} />

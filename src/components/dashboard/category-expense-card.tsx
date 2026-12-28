@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { Icon } from "@/components/common/icon";
 import { type CategoryTotal, totalsByCategory } from "@/lib/aggregate";
-import { formatAmount, formatAmountShort } from "@/lib/format";
+import { categoryColor } from "@/lib/constants";
+import { formatAmount } from "@/lib/format";
 import type { TransactionWithCategory } from "@/lib/types";
-import { CategoryDonut, type DonutSlice } from "./category-donut";
 
 const MAX_SLICES = 6;
 
-type Slice = DonutSlice & { icon: string };
+type Slice = { id: string; name: string; color: string; value: number };
 
 /** 합이 정확히 100이 되도록 배분 (최대잔차법) */
 function toPercents(values: number[], total: number) {
@@ -35,8 +35,7 @@ function toSlices(totals: CategoryTotal[]): Slice[] {
   const slices = totals.map((t) => ({
     id: t.id,
     name: t.name,
-    color: t.color,
-    icon: t.icon,
+    color: categoryColor(t.color),
     value: t.total, // ← total → value 이름만 맞춤
   }));
 
@@ -49,8 +48,7 @@ function toSlices(totals: CategoryTotal[]): Slice[] {
     {
       id: "etc",
       name: "기타",
-      color: "var(--gray-400)",
-      icon: "more_horiz",
+      color: categoryColor(),
       value: rest.reduce((sum, s) => sum + s.value, 0),
     },
   ];
@@ -63,21 +61,22 @@ export function CategoryExpenseCard({
 }) {
   const slices = toSlices(totalsByCategory(transactions, "expense"));
   const total = slices.reduce((sum, s) => sum + s.value, 0);
+  const max = Math.max(...slices.map((s) => s.value));
   const percents = toPercents(
     slices.map((s) => s.value),
     total,
   );
 
   return (
-    <section className="flex flex-col rounded-2xl bg-card p-6 shadow-card">
+    <section className="flex flex-col rounded-xl border bg-card p-6">
       {/* 헤더 */}
       <div className="flex items-center justify-between">
-        <h2 className="text-[16px] font-bold text-foreground">
+        <h2 className="text-[15px] font-semibold text-foreground">
           카테고리별 지출
         </h2>
         <Link
           href="/reports"
-          className="flex items-center gap-0.5 text-[13px] font-semibold text-muted-foreground hover:text-gray-700"
+          className="flex items-center gap-0.5 text-[13px] text-muted-foreground hover:text-gray-700"
         >
           리포트
           <Icon name="chevron_right" size={16} color="currentColor" />
@@ -92,63 +91,36 @@ export function CategoryExpenseCard({
           </p>
         </div>
       ) : (
-        <>
-          <div className="mt-4.5 mb-4.5 flex items-center gap-5.5">
-            {/* 도넛 + 중앙 라벨 */}
-            <div className="relative size-35 shrink-0">
-              <CategoryDonut data={slices} />
-              <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-0.5">
-                <span className="text-[11px] font-semibold text-muted-foreground">
-                  총 지출
-                </span>
-                <span className="text-[15px] font-extrabold text-foreground tabular-nums">
-                  {formatAmountShort(total)}
-                </span>
-              </div>
-            </div>
-
-            {/* 범례 */}
-            <ul className="flex min-w-0 flex-1 flex-col gap-2.75">
-              {slices.map((slice, i) => (
-                <li key={slice.id} className="flex items-center gap-2">
-                  <span
-                    className="size-2.25 shrink-0 rounded-[3px]"
-                    style={{ backgroundColor: slice.color }}
-                  />
-                  <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-gray-700">
-                    {slice.name}
-                  </span>
-                  <span className="shrink-0 text-[13px] font-bold text-foreground tabular-nums">
-                    {formatAmount(slice.value)}
-                  </span>
-                  <span className="w-8.5 shrink-0 text-right text-[13px] text-muted-foreground tabular-nums">
-                    {percents[i]}%
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* 푸터: 가장 많이 쓴 카테고리 */}
-          <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-4.5">
-            <p className="text-[13px] text-muted-foreground">
-              가장 많이 쓴 카테고리
-            </p>
-            <div className="flex items-center gap-2">
+        <ul className="mt-2">
+          {slices.map((slice, i) => (
+            <li
+              key={slice.id}
+              className="flex h-12 items-center gap-3 text-[14px]"
+            >
               <span
-                className="flex size-6.5 items-center justify-center rounded-lg"
-                style={{
-                  backgroundColor: `color-mix(in srgb, ${slices[0].color} 12%, transparent)`,
-                }}
+                title={slice.name}
+                className="w-20 shrink-0 truncate text-foreground"
               >
-                <Icon name={slices[0].icon} size={15} color={slices[0].color} />
+                {slice.name}
               </span>
-              <span className="text-[13px] font-bold text-foreground">
-                {slices[0].name} · {formatAmount(slices[0].value)}원
+              <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-gray-100">
+                <span
+                  className="block h-full rounded-full"
+                  style={{
+                    width: `${(slice.value / max) * 100}%`,
+                    backgroundColor: slice.color,
+                  }}
+                />
               </span>
-            </div>
-          </div>
-        </>
+              <span className="w-24 shrink-0 text-right font-medium text-foreground tabular-nums">
+                {formatAmount(slice.value)}
+              </span>
+              <span className="w-9 shrink-0 text-right text-[13px] text-muted-foreground tabular-nums">
+                {percents[i]}%
+              </span>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );

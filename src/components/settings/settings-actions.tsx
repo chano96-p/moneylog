@@ -10,16 +10,16 @@ export function SettingsActions() {
 
   return (
     <>
-      <section className="rounded-2xl bg-card p-6 shadow-card">
-        <h2 className="text-[16px] font-bold text-foreground">계정</h2>
+      <section className="rounded-xl border bg-card p-6">
+        <h2 className="text-[15px] font-semibold text-foreground">계정</h2>
         <ul className="mt-2">
           <li>
             <button
               type="button"
               onClick={() => setPasswordOpen(true)}
-              className="flex w-full cursor-pointer items-center justify-between border-b border-gray-100 py-4 text-left"
+              className="flex w-full cursor-pointer items-center justify-between border-b border-line-soft py-4 text-left"
             >
-              <span className="text-[14px] font-semibold text-gray-700">
+              <span className="text-[14px] font-medium text-gray-700">
                 비밀번호 변경
               </span>
               <Icon name="chevron_right" size={18} color="var(--gray-400)" />
@@ -31,7 +31,7 @@ export function SettingsActions() {
                 type="submit"
                 className="flex w-full cursor-pointer items-center justify-between py-4 text-left"
               >
-                <span className="text-[14px] font-semibold text-expense">
+                <span className="text-[14px] font-medium text-expense">
                   로그아웃
                 </span>
                 <Icon name="logout" size={18} color="var(--expense)" />

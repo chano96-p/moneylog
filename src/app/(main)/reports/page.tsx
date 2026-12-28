@@ -164,7 +164,9 @@ export default async function ReportsPage({
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-[22px] font-extrabold text-foreground">리포트</h1>
+        <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
+          리포트
+        </h1>
         <div className="flex items-center gap-2.5">
           <PeriodTabs />
           {period === "yearly" ? (
@@ -182,8 +184,8 @@ export default async function ReportsPage({
       />
 
       {/* 추이 차트 */}
-      <section className="rounded-2xl bg-card p-6 shadow-card">
-        <h2 className="text-[16px] font-bold text-foreground">
+      <section className="rounded-xl border bg-card p-6">
+        <h2 className="text-[15px] font-semibold text-foreground">
           {periodLabel} {period === "yearly" ? "월별 추이" : "최근 3개월 비교"}
         </h2>
         <TypeTrendChart
@@ -203,7 +205,7 @@ export default async function ReportsPage({
 
       {/* 카테고리 순위 — 지출 | 수입 | 저축 3열 */}
       {isEmpty ? (
-        <div className="rounded-2xl bg-card shadow-card">
+        <div className="rounded-xl border bg-card">
           <EmptyState
             icon="monitoring"
             title="집계할 내역이 없어요"

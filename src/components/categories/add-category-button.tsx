@@ -19,7 +19,7 @@ export function AddCategoryButton({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex cursor-pointer items-center gap-1.5 rounded-[12px] bg-primary px-4 py-2.5 text-[14px] font-bold text-primary-foreground"
+        className="flex cursor-pointer h-9 items-center gap-1.5 rounded-md bg-primary px-3.5 text-[14px] font-medium text-primary-foreground transition hover:bg-brand-hover active:bg-brand-active"
       >
         <Icon name="add" size={18} />
         카테고리 추가

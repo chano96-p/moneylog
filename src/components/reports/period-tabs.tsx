@@ -11,7 +11,7 @@ const TABS = [
 ] as const;
 
 /**
- * 보기 모드 전환 — 타입 필터(알약)와 층위가 다르므로 세그먼트 스타일.
+ * 보기 모드 전환 — 타입 필터(밑줄)와 층위가 다르므로 면으로 표시.
  * 기간 전환은 서버 응답이 느려(집계 쿼리 다수) URL 구독만으로는
  * 트랜지션이 끝날 때까지 활성 표시가 안 바뀜 → useOptimistic으로
  * 클릭 즉시 바꾸고 응답 도착 시 URL 값과 자동 동기화.
@@ -24,7 +24,7 @@ export function PeriodTabs() {
   const [, startTransition] = useTransition();
 
   return (
-    <div className="flex gap-1 rounded-[10px] bg-gray-100 p-1">
+    <div className="flex gap-0.5">
       {TABS.map((tab) => (
         <button
           key={tab.value}
@@ -36,10 +36,10 @@ export function PeriodTabs() {
               setParam("period", tab.value === "monthly" ? null : tab.value);
             })
           }
-          className={`h-6.5 cursor-pointer rounded-[7px] px-3 text-[13px] transition ${
+          className={`h-9 cursor-pointer rounded-md px-3 text-[13px] transition ${
             current === tab.value
-              ? "bg-white font-bold text-foreground shadow-[0px_1px_1px_rgba(0,0,0,0.06)]"
-              : "font-semibold text-muted-foreground"
+              ? "bg-secondary font-medium text-foreground"
+              : "text-muted-foreground"
           }`}
         >
           {tab.label}

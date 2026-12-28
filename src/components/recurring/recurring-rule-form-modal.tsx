@@ -16,6 +16,7 @@ import {
   updateRecurringRule,
 } from "@/lib/actions/recurring";
 import {
+  categoryColor,
   MAX_TRANSACTION_AMOUNT,
   TRANSACTION_TYPE_LABEL,
   TRANSACTION_TYPES,
@@ -152,24 +153,24 @@ export function RecurringRuleFormModal({
       <DialogContent
         onClick={disarmDelete}
         showCloseButton={false}
-        className="w-120 max-w-[calc(100%-2rem)] gap-5.5 rounded-3xl border-0 p-7 shadow-modal"
+        className="w-120 max-w-[calc(100%-2rem)] gap-5.5 rounded-2xl border-0 p-7 shadow-modal"
       >
         <div className="flex items-center justify-between">
-          <DialogTitle className="text-[19px] font-extrabold text-foreground">
+          <DialogTitle className="text-[18px] font-semibold text-foreground">
             {isEdit ? "반복 거래 수정" : "반복 거래 등록"}
           </DialogTitle>
           <button
             type="button"
             aria-label="닫기"
             onClick={() => onOpenChange(false)}
-            className="flex size-8.5 cursor-pointer items-center justify-center rounded-[10px] bg-secondary"
+            className="flex size-8.5 cursor-pointer items-center justify-center rounded-md bg-secondary"
           >
             <Icon name="close" size={20} color="var(--gray-500)" />
           </button>
         </div>
 
         {/* 지출/수입/저축 세그먼트 */}
-        <div className="flex w-full gap-2 rounded-[12px] bg-gray-100 p-1">
+        <div className="flex w-full gap-2 rounded-md bg-gray-100 p-1">
           {TRANSACTION_TYPES.map((t) => (
             <button
               key={t}
@@ -178,10 +179,10 @@ export function RecurringRuleFormModal({
                 setType(t);
                 setCategoryId("");
               }}
-              className={`flex-1 cursor-pointer rounded-[9px] p-2.5 text-[14px] transition ${
+              className={`flex-1 cursor-pointer rounded-md p-2.5 text-[14px] transition ${
                 type === t
-                  ? "bg-white font-bold text-foreground shadow-[0px_1px_1px_rgba(0,0,0,0.06)]"
-                  : "font-semibold text-muted-foreground"
+                  ? "bg-white font-semibold text-foreground border border-border"
+                  : "text-muted-foreground"
               }`}
             >
               {TRANSACTION_TYPE_LABEL[t]}
@@ -191,11 +192,11 @@ export function RecurringRuleFormModal({
 
         {/* 금액 */}
         <div className="flex flex-col gap-2 pt-0.5">
-          <p className="text-center text-[13px] font-semibold text-muted-foreground">
+          <p className="text-center text-[13px] text-muted-foreground">
             매월 금액
           </p>
           <div className="flex h-11.25 items-center justify-center">
-            <span className="text-[36px] font-extrabold tracking-[-1.14px] text-gray-300">
+            <span className="text-[36px] font-semibold tracking-[-1.14px] text-gray-300">
               ₩&nbsp;
             </span>
             <input
@@ -211,7 +212,7 @@ export function RecurringRuleFormModal({
                 );
               }}
               size={Math.max(formatAmount(Number(amount)).length, 1)}
-              className="bg-transparent text-[36px] font-extrabold tracking-[-1.14px] text-foreground tabular-nums caret-primary outline-none placeholder:text-gray-300"
+              className="bg-transparent text-[36px] font-semibold tracking-[-1.14px] text-foreground tabular-nums caret-primary rounded-md placeholder:text-gray-300"
             />
           </div>
         </div>
@@ -219,7 +220,7 @@ export function RecurringRuleFormModal({
         <div className="flex flex-col gap-3 pt-0.5">
           {/* 카테고리 */}
           <div className="flex flex-col gap-2">
-            <p className="text-[13px] font-bold text-gray-700">카테고리</p>
+            <p className="text-[13px] font-medium text-gray-700">카테고리</p>
             <div className="flex flex-wrap gap-2">
               {chips.map((c) => {
                 const isSelected = categoryId === c.id;
@@ -228,25 +229,19 @@ export function RecurringRuleFormModal({
                     key={c.id}
                     type="button"
                     onClick={() => setCategoryId(c.id)}
-                    className="flex cursor-pointer items-center gap-1.5 rounded-md px-3.5 py-2.25 text-[13px] transition"
-                    style={
+                    aria-pressed={isSelected}
+                    className={`flex cursor-pointer items-center gap-1.5 rounded-md border px-3.5 py-2 text-[13px] transition ${
                       isSelected
-                        ? {
-                            backgroundColor: `color-mix(in srgb, ${c.color} 10%, transparent)`,
-                            color: c.color,
-                            fontWeight: 700,
-                          }
-                        : {
-                            backgroundColor: "var(--gray-50)",
-                            color: "var(--gray-500)",
-                            fontWeight: 600,
-                          }
-                    }
+                        ? "border-primary bg-secondary font-medium text-foreground"
+                        : "border-transparent bg-gray-50 text-muted-foreground hover:bg-secondary"
+                    }`}
                   >
                     <Icon
                       name={c.icon}
                       size={17}
-                      color={isSelected ? c.color : "var(--gray-500)"}
+                      color={
+                        isSelected ? categoryColor(c.color) : "var(--gray-500)"
+                      }
                     />
                     {c.name}
                   </button>
@@ -276,14 +271,14 @@ export function RecurringRuleFormModal({
 
           {/* 매월 며칠 */}
           <div className="flex flex-col gap-2">
-            <p className="text-[13px] font-bold text-gray-700">반복 날짜</p>
-            <div className="flex items-center gap-2 text-[14px] font-semibold text-foreground">
+            <p className="text-[13px] font-medium text-gray-700">반복 날짜</p>
+            <div className="flex items-center gap-2 text-[14px] font-medium text-foreground">
               매월
               <Select
                 value={String(dayOfMonth)}
                 onValueChange={(v) => setDayOfMonth(Number(v))}
               >
-                <SelectTrigger className="h-10 w-24 cursor-pointer rounded-[12px] border-0 bg-background px-3.5 text-[14px] font-semibold text-foreground">
+                <SelectTrigger className="h-10 w-24 cursor-pointer rounded-md border-0 bg-background px-3.5 text-[14px] font-medium text-foreground">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="max-h-64">
@@ -310,7 +305,7 @@ export function RecurringRuleFormModal({
           <div className="flex flex-col gap-2">
             <label
               htmlFor="recurring-memo"
-              className="text-[13px] font-bold text-gray-700"
+              className="text-[13px] font-medium text-gray-700"
             >
               메모
             </label>
@@ -319,15 +314,15 @@ export function RecurringRuleFormModal({
               value={memo}
               onChange={(e) => setMemo(e.target.value)}
               placeholder="월세"
-              className="w-full rounded-[12px] bg-background px-3.5 py-3.25 text-[14px] font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50 placeholder:font-normal placeholder:text-gray-400"
+              className="w-full rounded-md bg-background px-3.5 py-3 text-[14px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring placeholder:font-normal placeholder:text-gray-500"
             />
           </div>
 
           {/* 활성 토글 + 안내 — 수정 시에만 */}
           {isEdit && (
             <>
-              <label className="flex cursor-pointer items-center justify-between rounded-[12px] bg-background px-3.5 py-3">
-                <span className="text-[14px] font-semibold text-foreground">
+              <label className="flex cursor-pointer items-center justify-between rounded-md bg-background px-3.5 py-3">
+                <span className="text-[14px] font-medium text-foreground">
                   다음 달부터 자동 생성
                 </span>
                 <input
@@ -354,7 +349,7 @@ export function RecurringRuleFormModal({
                 handleDelete();
               }}
               disabled={pending}
-              className={`cursor-pointer rounded-lg pt-4.25 pb-3.75 text-[15px] font-bold transition disabled:opacity-60 ${
+              className={`cursor-pointer h-11 rounded-md text-[15px] font-medium transition disabled:opacity-60 ${
                 confirmingDelete
                   ? "bg-expense text-white"
                   : "bg-expense-bg text-expense"
@@ -366,7 +361,7 @@ export function RecurringRuleFormModal({
               type="button"
               onClick={handleSubmit}
               disabled={pending}
-              className="col-span-2 cursor-pointer rounded-lg bg-primary pt-4.25 pb-3.75 text-[15px] font-bold text-primary-foreground disabled:opacity-60"
+              className="col-span-2 cursor-pointer h-11 rounded-md bg-primary text-[15px] font-medium transition hover:bg-brand-hover active:bg-brand-active text-primary-foreground disabled:opacity-60"
             >
               {pending ? "저장 중..." : "저장하기"}
             </button>
@@ -376,7 +371,7 @@ export function RecurringRuleFormModal({
             type="button"
             onClick={handleSubmit}
             disabled={pending}
-            className="w-full cursor-pointer rounded-lg bg-primary pt-4.25 pb-3.75 text-[15px] font-bold text-primary-foreground disabled:opacity-60"
+            className="w-full cursor-pointer h-11 rounded-md bg-primary text-[15px] font-medium transition hover:bg-brand-hover active:bg-brand-active text-primary-foreground disabled:opacity-60"
           >
             {pending ? "저장 중..." : "등록하기"}
           </button>

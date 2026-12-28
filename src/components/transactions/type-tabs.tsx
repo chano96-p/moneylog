@@ -19,7 +19,7 @@ export function TypeTabs() {
   const current = searchParams.get("type") ?? "all";
 
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-5">
       {TABS.map((tab) => (
         <PillTab
           key={tab.value}

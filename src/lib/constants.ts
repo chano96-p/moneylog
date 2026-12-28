@@ -8,16 +8,16 @@ export const TRANSACTION_TYPE_LABEL: Record<TransactionType, string> = {
   saving: "저축",
 };
 
-/** 수입은 그린, 저축은 퍼플, 지출은 기본 텍스트색 */
+/** 수입만 색을 쓴다. 저축과 지출은 라벨로 구분 */
 export const AMOUNT_COLOR: Record<TransactionType, string> = {
   expense: "text-foreground",
   income: "text-income",
-  saving: "text-saving",
+  saving: "text-foreground",
 };
 
 export const MAX_TRANSACTION_AMOUNT = 999_999_999;
 
-/** 카테고리 색 팔레트 (시안 고정 6색 = --cat-* 토큰) */
+/** 카테고리 색으로 DB에 저장하는 값. 화면에는 categoryColor()로 바꿔 그린다 */
 export const CATEGORY_COLORS = [
   "#ff8a3d", // transport
   "#3182f6", // home
@@ -26,6 +26,21 @@ export const CATEGORY_COLORS = [
   "#f04452", // culture
   "#1bc47d", // health
 ] as const;
+
+const CATEGORY_DISPLAY_COLORS: Record<string, string> = {
+  "#ff8a3d": "var(--cat-transport)",
+  "#3182f6": "var(--cat-home)",
+  "#a855f7": "var(--cat-shopping)",
+  "#f4a623": "var(--cat-food)",
+  "#f04452": "var(--cat-culture)",
+  "#1bc47d": "var(--cat-health)",
+};
+
+/** 저장된 카테고리 색 → 표시색. 팔레트 밖의 값은 그대로, 없으면(미분류) 회색 */
+export function categoryColor(stored?: string | null) {
+  if (!stored) return "var(--cat-etc)";
+  return CATEGORY_DISPLAY_COLORS[stored.toLowerCase()] ?? stored;
+}
 
 /** 카테고리 아이콘 (Material Symbols Rounded) */
 export const CATEGORY_ICONS = [
@@ -83,8 +98,6 @@ const UI_ICONS = [
   "search",
   "search_off",
   "settings",
-  "trending_down",
-  "trending_up",
   "tune",
   "visibility",
   "visibility_off",

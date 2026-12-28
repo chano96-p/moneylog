@@ -41,9 +41,9 @@ export default function LoginPage() {
             <div className="flex size-9 items-center justify-center rounded-xl bg-white/20">
               <BrandMark size={18} />
             </div>
-            <span className="text-xl font-bold">머니로그</span>
+            <span className="text-xl font-semibold">머니로그</span>
           </div>
-          <h1 className="mt-12 text-4xl font-extrabold leading-snug">
+          <h1 className="mt-12 text-4xl font-semibold leading-snug">
             돈의 흐름이
             <br />
             한눈에 보이는
@@ -59,14 +59,14 @@ export default function LoginPage() {
 
         {/* 미니 카드 */}
         <div className="rounded-xl bg-white/[0.14] p-5.5 backdrop-blur-sm">
-          <p className="text-sm text-white/70">이번 달 총 지출</p>
-          <p className="mt-1 text-3xl font-extrabold">
-            1,472,000<span className="ml-1 text-lg font-bold">원</span>
+          <p className="text-sm text-white/90">이번 달 총 지출</p>
+          <p className="mt-1 text-3xl font-semibold">
+            1,472,000<span className="ml-1 text-lg font-semibold">원</span>
           </p>
-          <div className="mt-3.5 h-2 overflow-hidden rounded-[5px] bg-white/[0.28]">
-            <div className="h-full w-[74%] rounded-[5px] bg-white" />
+          <div className="mt-3.5 h-2 overflow-hidden rounded-full bg-white/[0.28]">
+            <div className="h-full w-[74%] rounded-full bg-white" />
           </div>
-          <p className="mt-2.5 text-xs text-white/70">
+          <p className="mt-2.5 text-xs text-white/90">
             예산의 74% 사용 · 528,000원 남음
           </p>
         </div>
@@ -75,7 +75,9 @@ export default function LoginPage() {
       {/* 우측 폼 */}
       <div className="flex flex-1 items-center justify-center bg-card px-6">
         <div className="w-full max-w-sm">
-          <h2 className="text-2xl font-bold text-foreground">로그인</h2>
+          <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
+            로그인
+          </h2>
           <p className="mt-1 text-muted-foreground">
             머니로그에 오신 걸 환영해요
           </p>
@@ -107,7 +109,7 @@ export default function LoginPage() {
             <div className="flex justify-end">
               <Link
                 href="/forgot-password"
-                className="text-sm font-semibold text-primary"
+                className="text-sm font-medium text-primary"
               >
                 비밀번호 찾기
               </Link>
@@ -118,7 +120,7 @@ export default function LoginPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="mt-2 cursor-pointer h-12 w-full rounded-lg text-[15px] font-bold"
+              className="mt-2 cursor-pointer h-11 w-full rounded-md text-[15px] font-medium"
             >
               {loading ? "로그인 중..." : "로그인"}
             </Button>
@@ -126,7 +128,7 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
             아직 계정이 없으신가요?{" "}
-            <Link href="/signup" className="font-semibold text-primary">
+            <Link href="/signup" className="font-medium text-primary">
               회원가입
             </Link>
           </p>

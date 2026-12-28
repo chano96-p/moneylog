@@ -16,7 +16,7 @@ export function IconInput({
   return (
     <div
       className={cn(
-        "flex h-12 items-center gap-2.5 rounded-[13px] bg-background px-4",
+        "flex h-12 items-center gap-2.5 rounded-md bg-background px-4",
         "border-[1.5px] border-transparent transition-colors",
         "focus-within:border-primary focus-within:bg-card",
       )}

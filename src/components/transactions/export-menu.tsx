@@ -18,7 +18,7 @@ export function ExportMenu({ month }: { month: string }) {
         <button
           type="button"
           aria-label="내보내기"
-          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-[12px] bg-white px-3.5 text-[13px] font-semibold text-gray-700 shadow-control"
+          className="flex h-9 cursor-pointer items-center gap-1.5 rounded-md bg-white px-3.5 text-[13px] font-medium text-gray-700 border"
         >
           <Icon name="download" size={18} color="currentColor" />
           내보내기
@@ -28,14 +28,14 @@ export function ExportMenu({ month }: { month: string }) {
       <DropdownMenuContent align="end" className="min-w-40 rounded-lg p-1.5">
         <DropdownMenuItem
           onSelect={() => window.location.assign(`/api/export?month=${month}`)}
-          className="cursor-pointer rounded-[10px] px-2.5 py-2 text-[13px]"
+          className="cursor-pointer rounded-md px-2.5 py-2 text-[13px]"
         >
           <Icon name="calendar_month" size={16} color="var(--gray-500)" />
           {monthLabel} CSV
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={() => window.location.assign("/api/export")}
-          className="cursor-pointer rounded-[10px] px-2.5 py-2 text-[13px]"
+          className="cursor-pointer rounded-md px-2.5 py-2 text-[13px]"
         >
           <Icon name="all_inclusive" size={16} color="var(--gray-500)" />
           전체 기간 CSV

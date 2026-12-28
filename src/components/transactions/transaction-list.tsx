@@ -2,28 +2,30 @@
 
 import { useState } from "react";
 import { TransactionFormModal } from "@/components/transactions/transaction-form-modal";
-import { TransactionGroup } from "@/components/transactions/transaction-group";
+import { TransactionRow } from "@/components/transactions/transaction-row";
 import type { Category, TransactionWithCategory } from "@/lib/types";
 
 export function TransactionList({
-  groups,
+  transactions,
   categories,
 }: {
-  groups: [string, TransactionWithCategory[]][];
+  transactions: TransactionWithCategory[]; // 날짜 내림차순
   categories: Category[];
 }) {
   const [editing, setEditing] = useState<TransactionWithCategory | null>(null);
 
   return (
     <>
-      {groups.map(([date, txs]) => (
-        <TransactionGroup
-          key={date}
-          date={date}
-          transactions={txs}
-          onSelect={setEditing}
-        />
-      ))}
+      <ul>
+        {transactions.map((tx, i) => (
+          <TransactionRow
+            key={tx.id}
+            transaction={tx}
+            hideDate={transactions[i - 1]?.date === tx.date}
+            onSelect={setEditing}
+          />
+        ))}
+      </ul>
 
       <TransactionFormModal
         key={editing?.id ?? "closed"} // 🔑 행 바뀌면 폼 리셋

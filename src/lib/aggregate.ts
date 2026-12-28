@@ -48,7 +48,7 @@ export type CategoryTotal = {
   total: number;
 };
 
-const FALLBACK = { name: "미분류", icon: "help", color: "var(--gray-500)" };
+const FALLBACK = { name: "미분류", icon: "help", color: "var(--cat-etc)" };
 
 /** 카테고리별 합계 — 금액 내림차순 */
 export function totalsByCategory(

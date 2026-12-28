@@ -42,10 +42,10 @@ export default function ForgotPasswordForm({ expired }: { expired: boolean }) {
       <div className="w-full max-w-sm">
         {sent ? (
           <div className="flex flex-col items-center text-center">
-            <span className="flex size-14 items-center justify-center rounded-2xl bg-brand-light">
+            <span className="flex size-14 items-center justify-center rounded-xl bg-secondary">
               <Icon name="mark_email_read" size={28} color="var(--brand)" />
             </span>
-            <h2 className="mt-5 text-2xl font-bold text-foreground">
+            <h2 className="mt-5 text-[26px] font-semibold tracking-[-0.02em] text-foreground">
               메일을 보냈어요
             </h2>
             <p className="mt-2 text-muted-foreground">
@@ -55,14 +55,14 @@ export default function ForgotPasswordForm({ expired }: { expired: boolean }) {
             </p>
             <Link
               href="/login"
-              className="mt-8 text-sm font-semibold text-primary"
+              className="mt-8 text-sm font-medium text-primary"
             >
               로그인으로 돌아가기
             </Link>
           </div>
         ) : (
           <>
-            <h2 className="text-2xl font-bold text-foreground">
+            <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-foreground">
               비밀번호 찾기
             </h2>
             <p className="mt-1 text-muted-foreground">
@@ -70,7 +70,7 @@ export default function ForgotPasswordForm({ expired }: { expired: boolean }) {
             </p>
 
             {expired && (
-              <p className="mt-6 rounded-lg bg-expense-bg px-3.5 py-3 text-sm font-semibold text-expense">
+              <p className="mt-6 rounded-lg bg-expense-bg px-3.5 py-3 text-sm font-medium text-expense">
                 링크가 만료되었어요. 다시 요청해 주세요.
               </p>
             )}
@@ -92,14 +92,14 @@ export default function ForgotPasswordForm({ expired }: { expired: boolean }) {
               <Button
                 type="submit"
                 disabled={pending}
-                className="mt-2 h-12 w-full cursor-pointer rounded-lg text-[15px] font-bold"
+                className="mt-2 h-11 w-full cursor-pointer rounded-md text-[15px] font-medium"
               >
                 {pending ? "전송 중..." : "재설정 링크 받기"}
               </Button>
             </form>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
-              <Link href="/login" className="font-semibold text-primary">
+              <Link href="/login" className="font-medium text-primary">
                 로그인으로 돌아가기
               </Link>
             </p>

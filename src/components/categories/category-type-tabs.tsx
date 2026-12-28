@@ -14,7 +14,7 @@ export function CategoryTypeTabs({ current, counts }: CategoryTypeTabsProps) {
   const setParam = useSearchParamUpdater();
 
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-5">
       {TRANSACTION_TYPES.map((t) => (
         <PillTab
           key={t}

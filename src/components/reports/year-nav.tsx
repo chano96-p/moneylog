@@ -22,7 +22,7 @@ export function YearNav({ month }: { month: string }) {
   }
 
   return (
-    <div className="flex items-center gap-1 rounded-[10px] bg-white px-1 shadow-control">
+    <div className="flex items-center gap-1 rounded-md bg-white px-1 border">
       <button
         type="button"
         aria-label="이전 해"
@@ -31,7 +31,7 @@ export function YearNav({ month }: { month: string }) {
       >
         <Icon name="chevron_left" size={20} color="currentColor" />
       </button>
-      <span className="min-w-16 text-center text-[13px] font-semibold text-gray-700 tabular-nums">
+      <span className="min-w-16 text-center text-[13px] font-medium text-gray-700 tabular-nums">
         {year}년
       </span>
       <button

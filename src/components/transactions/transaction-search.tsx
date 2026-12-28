@@ -20,14 +20,14 @@ export function TransactionSearch({ initial }: { initial: string }) {
   }, [value, initial, setParam]);
 
   return (
-    <div className="flex h-9 w-56 items-center gap-2 rounded-[12px] bg-white px-3.5 shadow-control">
+    <div className="flex h-9 w-48 items-center gap-2 rounded-md border bg-white px-3 focus-within:ring-2 focus-within:ring-ring">
       <Icon name="search" size={17} color="var(--gray-400)" />
       <input
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder="메모 검색"
         aria-label="메모 검색"
-        className="min-w-0 flex-1 bg-transparent text-[13px] text-foreground outline-none placeholder:text-gray-400"
+        className="min-w-0 flex-1 bg-transparent text-[13px] text-foreground outline-none placeholder:text-gray-500"
       />
       {value && (
         <button
